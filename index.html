@@ -726,5 +726,107 @@
   });
 </script>
 
+<!-- ===== Christmas gift pop-up (shows until 26 Dec 2026, NZ time; gone from 27 Dec). Safe to delete this whole block afterwards. ===== -->
+<style>
+  #xmas-pop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,14,20,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  #xmas-pop.open{display:flex}
+  #xmas-pop .xp-card{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 32px);overflow-y:auto;background:#0a2430;border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.55);color:#f5fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  #xmas-pop .xp-hero{display:block;width:100%;height:auto;border-radius:20px 20px 0 0}
+  #xmas-pop .xp-close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;line-height:38px;cursor:pointer}
+  #xmas-pop .xp-close:focus-visible{outline:3px solid #4fd1e0;outline-offset:2px}
+  #xmas-pop .xp-body{padding:22px 24px 24px}
+  #xmas-pop .xp-kicker{margin:0 0 8px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#4fd1e0}
+  #xmas-pop h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:28px;line-height:1.15}
+  #xmas-pop p{margin:10px 0 0;font-size:15px;line-height:1.55;color:rgba(235,245,248,.86)}
+  #xmas-pop ol,#xmas-pop .xp-tiers,#xmas-pop .xp-small{text-align:left}
+  #xmas-pop ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:xp}
+  #xmas-pop li{position:relative;padding:0 0 14px 38px;font-size:14.5px;line-height:1.5;color:rgba(235,245,248,.86);counter-increment:xp}
+  #xmas-pop li::before{content:counter(xp);position:absolute;left:0;top:-2px;font-family:"Playfair Display",Georgia,serif;font-size:24px;color:#4fd1e0}
+  #xmas-pop li b{color:#f5fafc}
+  #xmas-pop .xp-btn{display:block;margin:6px 0 0;padding:14px 18px;border-radius:12px;background:#4fd1e0;color:#061a24;text-align:center;font-weight:700;font-size:15.5px;text-decoration:none}
+  #xmas-pop .xp-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  #xmas-pop .xp-tiers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  #xmas-pop .xp-tier{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px}
+  #xmas-pop .xp-tier.pro{border-color:#4fd1e0}
+  #xmas-pop .xp-tier h3{margin:0;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#4fd1e0}
+  #xmas-pop .xp-tier .xp-price{margin:6px 0 0;font-family:"Playfair Display",Georgia,serif;font-size:22px;color:#f5fafc}
+  #xmas-pop .xp-tier .xp-price span{font-family:inherit;font-size:12px;color:rgba(235,245,248,.6)}
+  #xmas-pop .xp-tier p{margin:8px 0 0;font-size:13px;line-height:1.45}
+  #xmas-pop .xp-store{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+  #xmas-pop .xp-store img.icon{width:56px;height:56px;border-radius:13px}
+  #xmas-pop .xp-store img.badge{width:160px;height:auto}
+  #xmas-pop .xp-small{margin-top:16px;font-size:11.5px;line-height:1.5;color:rgba(235,245,248,.6)}
+  @media (max-width:440px){#xmas-pop .xp-tiers{grid-template-columns:1fr} #xmas-pop h2{font-size:25px}}
+</style>
+
+<div id="xmas-pop" role="dialog" aria-modal="true" aria-labelledby="xp-title" aria-hidden="true">
+  <div class="xp-card">
+    <button type="button" class="xp-close" aria-label="Close">&times;</button>
+    <img class="xp-hero" src="https://www.freshwaterfishingnz.com/email-hero.jpg" width="600" alt="Freshwater Fishing New Zealand">
+    <div class="xp-body">
+      <p class="xp-kicker">Christmas 2026</p>
+      <h2 id="xp-title">Give a season on the water</h2>
+      <p>Still need a present for the angler in your life? A year of Freshwater Fishing NZ Premium or Pro tells them, every morning, whether their river is worth the drive &mdash; across both islands. It goes by email, so it&rsquo;s not too late for Christmas.</p>
+      <ol>
+        <li><b>Email them an App Store Card.</b> At <a href="https://www.apple.com/nz/shop/gift-cards" target="_blank" rel="noopener">apple.com/nz/shop/gift-cards</a>, choose <b>App Store Card</b> &mdash; not the Apple Store Gift Card, which can&rsquo;t be spent in the App Store. Make it $60 for Premium or $150 for Pro.</li>
+        <li><b>Tell them what it&rsquo;s for.</b> They redeem it in the App Store: tap their picture at the top, then <b>Redeem Gift Card or Code</b>.</li>
+        <li><b>They choose Premium or Pro in the app.</b> Download Freshwater Fishing NZ (free), tap any locked feature and pick a plan. The card balance pays for it.</li>
+      </ol>
+      <a class="xp-btn" href="https://www.apple.com/nz/shop/gift-cards" target="_blank" rel="noopener">Send an App Store Card</a>
+
+      <div class="xp-tiers">
+        <div class="xp-tier">
+          <h3>Premium</h3>
+          <p class="xp-price">$59.99 <span>/ year</span></p>
+          <p>The fishability verdict, live conditions and the 7-day forecast, the hatch guide and fly recommender, and the photo catch log.</p>
+        </div>
+        <div class="xp-tier pro">
+          <h3>Pro</h3>
+          <p class="xp-price">$149.99 <span>/ year</span></p>
+          <p>Everything in Premium, plus best waters near you, fishing-window alerts, the next 4 hours at every water, and guide tools.</p>
+        </div>
+      </div>
+
+      <div class="xp-store">
+        <a href="https://apps.apple.com/nz/app/freshwater-fishing-nz/id6789827411"><img class="icon" src="https://www.freshwaterfishingnz.com/apple-touch-icon.png" width="56" height="56" alt="Freshwater Fishing NZ app icon"></a>
+        <a href="https://apps.apple.com/nz/app/freshwater-fishing-nz/id6789827411"><img class="badge" src="https://www.freshwaterfishingnz.com/appstore-badge-black.png" width="160" alt="Download on the App Store"></a>
+      </div>
+
+      <p class="xp-small">Premium and Pro are yearly subscriptions billed through the App Store, and renew automatically unless cancelled. To make the gift a single year, they can turn off renewal in their Apple account settings &mdash; the paid year still runs to the end. Prices in NZD, including GST; the price charged is the one shown in the App Store. App Store Cards are sold and supported by Apple. The rules, access maps, live flows and safety information stay free for everyone.</p>
+      <p class="xp-small">Merry Christmas, and tight lines for the summer. &mdash; Anna-Maree</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Shown until the end of 26 December 2026, New Zealand time (27 Dec 00:00 NZDT = 26 Dec 11:00 UTC).
+  var END = Date.UTC(2026, 11, 26, 11, 0, 0);
+  if (Date.now() >= END) return;
+  var KEY = "ffnz-xmas-2026-closed";
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  var pop = document.getElementById("xmas-pop");
+  if (!pop) return;
+  var lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    pop.classList.add("open"); pop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    pop.querySelector(".xp-close").focus();
+  }
+  function close() {
+    pop.classList.remove("open"); pop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  pop.querySelector(".xp-close").addEventListener("click", close);
+  pop.addEventListener("click", function (e) { if (e.target === pop) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pop.classList.contains("open")) close(); });
+  setTimeout(open, 1200);
+})();
+</script>
+<!-- ===== end Christmas gift pop-up ===== -->
+
 </body>
 </html>
